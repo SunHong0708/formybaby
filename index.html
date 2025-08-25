@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will you be mine?</title>
+<style>
+    body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        font-family: 'Arial', sans-serif;
+        background-color: #ffe6f0;
+        text-align: center;
+        margin: 0;
+    }
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 40px;
+        color: #ff1493;
+    }
+    button {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+        transition: all 0.3s;
+    }
+    #yesBtn {
+        background-color: #ff69b4;
+        color: white;
+    }
+    #noBtn {
+        background-color: #ff4500;
+        color: white;
+        position: absolute;
+    }
+    #flower {
+        display: none;
+        margin-top: 30px;
+        width: 200px;
+        border-radius: 10px;
+    }
+    #message {
+        font-size: 1.5rem;
+        color: #ff1493;
+        margin-top: 20px;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<h1>Will you forever be mine?</h1>
+<div>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<img id="flower" src="flower.png" alt="Flower">
+<div id="message">Yeee my baby ❤️</div>
+
+<script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const flower = document.getElementById('flower');
+    const message = document.getElementById('message');
+
+    noBtn.addEventListener('mouseover', () => {
+        // Move the button to a random position within the window
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    });
+
+    yesBtn.addEventListener('click', () => {
+        flower.style.display = 'block';
+        message.style.display = 'block';
+    });
+</script>
+
+</body>
+</html>
